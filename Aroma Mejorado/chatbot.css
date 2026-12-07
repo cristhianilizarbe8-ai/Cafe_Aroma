@@ -1,0 +1,55 @@
+/* =========================================================
+   Aroma Bot · chat flotante
+   ========================================================= */
+#bot{position:fixed;right:20px;bottom:20px;z-index:58;font-family:'Inter',system-ui,sans-serif}
+.bot-fab{position:relative;width:60px;height:60px;border:0;border-radius:50%;cursor:pointer;color:#fff;display:grid;place-items:center;
+  background:linear-gradient(135deg,#7A3E14,#C97A2B);box-shadow:0 12px 30px rgba(59,36,21,.45);transition:transform .25s}
+.bot-fab:hover{transform:scale(1.07)}.bot-fab:active{transform:scale(.94)}
+.bot-fab svg{position:absolute;width:28px;height:28px;transition:transform .3s,opacity .3s}
+.bot-fab .ico-x{opacity:0;transform:rotate(-80deg) scale(.5)}
+#bot.abierto .ico-chat{opacity:0;transform:rotate(80deg) scale(.5)}#bot.abierto .ico-x{opacity:1;transform:none}
+.bot-fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(201,122,43,.6);animation:bot-pulso 2.8s ease-out infinite}
+#bot.abierto .bot-fab::before{display:none}
+@keyframes bot-pulso{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.bot-badge{position:absolute;top:-4px;right:-4px;min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:#B5451F;color:#fff;font:700 11px/21px 'Inter';text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.bot-teaser{position:absolute;right:72px;bottom:12px;white-space:nowrap;padding:11px 16px;border-radius:14px 14px 4px 14px;background:#fff;color:#3B2415;font:600 13px 'Inter';
+  box-shadow:0 10px 28px rgba(59,36,21,.25);animation:bot-entra .4s both}
+@keyframes bot-entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.bot-panel{position:absolute;right:0;bottom:76px;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;overflow:hidden;
+  background:#FBF6EC;border:1px solid #eadfc9;border-radius:22px;box-shadow:0 30px 70px rgba(30,16,8,.45);animation:bot-entra .3s both;z-index:75}
+.bot-panel[hidden]{display:none}
+.bot-cab{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(135deg,#2a170c,#5a3018);color:#fff}
+.bot-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#7A3E14,#C97A2B);display:grid;place-items:center;flex:none}
+.bot-av svg{width:22px;height:22px}
+.bot-cab b{display:block;font-size:15px}.bot-cab small{display:flex;align-items:center;gap:6px;font-size:11px;color:#e8d6b3}
+.bot-cab small i{width:7px;height:7px;border-radius:50%;background:#5ad07a;box-shadow:0 0 0 3px rgba(90,208,122,.25)}
+.bot-cerrar{margin-left:auto;width:34px;height:34px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center}
+.bot-cerrar:hover{background:rgba(255,255,255,.22)}.bot-cerrar svg{width:18px;height:18px}
+.bot-msgs{flex:1;overflow-y:auto;padding:16px 14px 6px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.bm{max-width:88%;display:flex;flex-direction:column;gap:6px;animation:bot-entra .25s both}
+.bm.bot{align-self:flex-start}.bm.yo{align-self:flex-end}
+.bm-t{padding:10px 14px;border-radius:16px;font-size:13.5px;line-height:1.55;word-wrap:break-word}
+.bm.bot .bm-t{background:#fff;color:#3B2415;border:1px solid #eee2cd;border-bottom-left-radius:5px}
+.bm.yo .bm-t{background:linear-gradient(135deg,#7A3E14,#C97A2B);color:#fff;border-bottom-right-radius:5px}
+.bm-t small{color:#8d7a57;font-size:12px}
+.bm-acc{display:flex;flex-wrap:wrap;gap:6px}
+.bm-btn{display:inline-block;padding:8px 14px;border:1.5px solid #C97A2B;border-radius:20px;background:#fff;color:#7A3E14;font:700 12.5px 'Inter';cursor:pointer;text-decoration:none;transition:.2s}
+.bm-btn:hover{background:#C97A2B;color:#fff}
+.bm.typing .bm-t{display:flex;gap:4px;padding:14px 16px}
+.pto{width:7px;height:7px;border-radius:50%;background:#c9b48f;animation:bot-pto 1s infinite}
+.pto:nth-child(2){animation-delay:.15s}.pto:nth-child(3){animation-delay:.3s}
+@keyframes bot-pto{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.bot-chips{display:flex;gap:7px;padding:8px 14px 10px;overflow-x:auto;scrollbar-width:none;flex:none}
+.bot-chips::-webkit-scrollbar{display:none}
+.bot-chips button{flex:none;padding:8px 13px;border:1.5px solid #eadfc9;border-radius:20px;background:#fff;color:#7A3E14;font:600 12px 'Inter';cursor:pointer;white-space:nowrap;transition:.2s}
+.bot-chips button:hover{border-color:#C97A2B;background:#fff6e6}
+.bot-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid #eadfc9;background:#fff}
+.bot-form input{flex:1;min-width:0;height:44px;padding:0 16px;border:1.5px solid #eadfc9;border-radius:22px;background:#FBF6EC;font:500 14px 'Inter';color:#3B2415;outline:0}
+.bot-form input:focus{border-color:#C97A2B;box-shadow:0 0 0 3px rgba(201,122,43,.15)}
+.bot-form button{width:44px;height:44px;border:0;border-radius:50%;background:linear-gradient(135deg,#7A3E14,#C97A2B);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.bot-form button svg{width:20px;height:20px}
+@media (max-width:560px){
+  #bot{right:14px;bottom:14px}
+  .bot-panel{position:fixed;right:10px;left:10px;bottom:84px;width:auto;height:min(72vh,560px)}
+  .bot-teaser{display:none}
+}
